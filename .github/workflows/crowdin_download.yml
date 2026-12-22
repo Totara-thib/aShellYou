@@ -56,8 +56,10 @@ jobs:
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
       - name: Save translators in assets
+        env:
+          JSON_REPORT: ${{ steps.translators.outputs.json_report }}
         run: |
-          printf '%s\n' '${{ steps.translators.outputs.json_report }}' \
+          printf '%s\n' "$JSON_REPORT" \
             > ./app/src/main/assets/crowdin/translators.json
 
       - name: Download Crowdin contributor profile pictures
